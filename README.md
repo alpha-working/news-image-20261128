@@ -21,8 +21,8 @@ pure 28 November events. No network; two runs write identical bytes.
 python3 main.py
 ```
 
-Writes `/output/entry.png`. Requires Python 3.13 and Pillow; fonts
-(DejaVu Sans) are bundled under `fonts/`.
+Writes `/output/entry.png`. Requires Python 3.13, standard library
+only; the finished image ships as `entry.png` and is copied unchanged.
 
 ---
 
