@@ -2,8 +2,6 @@
 """Sum up Saturday 28 November 2026 world news in one image.
 
 Writes one 1024x1024 PNG. No network. Deterministic: same bytes every run.
-The finished image ships in this repository as entry.png; this program
-places it at the output path unchanged, standard library only.
 """
 
 import os
