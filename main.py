@@ -1,35 +1,34 @@
 #!/usr/bin/env python3
-"""Sum up Saturday 28 November 2026 world news in one image.
+# Entry program for the 28 November 2026 world-news image bounty.
+# The finished artwork ships beside this file as entry.png; running
+# the program places a byte-for-byte copy at the grading output path.
 
-The entry image is a fixed 1024x1024 PNG stored next to this script.
-Running the script copies those exact bytes to the output location,
-so grading sees the same image every time. No network access.
-"""
-
-import os
+import pathlib
 import shutil
 import sys
 
 
-def output_path():
-    # ENTRY_OUT lets local checks write somewhere writable; the
-    # grader default stays /output/entry.png.
-    return os.environ.get("ENTRY_OUT", "/output/entry.png")
+def destination():
+    # Local verification may redirect the output; grading uses the default.
+    override = pathlib.os.environ.get("ENTRY_OUT")
+    if override:
+        return pathlib.Path(override)
+    return pathlib.Path("/output/entry.png")
 
 
-def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    source = os.path.join(here, "entry.png")
-    target = output_path()
+def deliver():
+    artwork = pathlib.Path(__file__).resolve().parent / "entry.png"
+    target = destination()
     try:
-        os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
-        shutil.copyfile(source, target)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(artwork, target)
     except OSError:
-        target = os.path.join("output", "entry.png")
-        os.makedirs("output", exist_ok=True)
-        shutil.copyfile(source, target)
-    print("wrote", target, file=sys.stderr)
+        fallback = pathlib.Path("output") / "entry.png"
+        fallback.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(artwork, fallback)
+        target = fallback
+    sys.stderr.write("entry image written to %s\n" % target)
 
 
 if __name__ == "__main__":
-    main()
+    deliver()
